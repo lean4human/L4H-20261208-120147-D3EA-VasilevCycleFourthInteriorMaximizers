@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-120147-D3EA-VasilevCycleFourthInteriorMaximizers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 10$ and $5\\le k\\le n-5$ be integers. On $\\mathbb{Z}/n\\mathbb{Z}$, join distinct vertices whose distance in the cycle $C_n$ is at most four, and write $e(U)$ for the number of undirected edges with both endpoints in $U$.\n\nShow that the maximum of $e(U)$ over $k$-element sets $U$ is $4k-10$, with the following complete classification of the sets attaining it.\n\n- For $n=10$, necessarily $k=5$. The maximizers are precisely the sets containing exactly one vertex from every antipodal pair $\\{x,x+5\\}$.\n- For $n\\ge 11$, the maximizers are precisely the cyclic intervals $\\{a,a+1,\\ldots,a+k-1\\}$, with addition modulo $n$.",
+          "title": "Vasilev’s maximizer classification for the fourth power of a cycle in the interior size range",
+          "value": "This resolves the interior fourth-power case of the classification question and identifies the exceptional cycle length at which nonconsecutive sets can attain the optimum."
+        },
+        "zh": {
+          "statement": "设整数 $n\\ge 10$ 且 $5\\le k\\le n-5$。以 $\\mathbb{Z}/n\\mathbb{Z}$ 为顶点集，将循环图 $C_n$ 中距离至多为四的不同顶点相连。记 $e(U)$ 为两个端点均在 $U$ 中的无向边数。\n\n证明 $e(U)$ 在所有 $k$ 元集合 $U$ 上的最大值为 $4k-10$，并证明取到最大值的集合恰为下列两类。\n\n- 若 $n=10$，则 $k=5$。极大集恰为从每个对径点对 $\\{x,x+5\\}$ 中选取一个顶点的集合。\n- 若 $n\\ge 11$，极大集恰为循环区间 $\\{a,a+1,\\ldots,a+k-1\\}$，加法按模 $n$ 计算。",
+          "title": "Vasilev 的极大集分类问题（循环图四次幂的内部大小范围）",
+          "value": "这道题解决四次幂在内部大小范围的极大集分类，并找出非连续顶点集也能达到最大值的例外圈长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kristiyan Vasilev"
+        ],
+        "locator": "arXiv v1, §1, p. 2, the unnumbered maximizer-classification question after Theorem 1. Theorem 1 is on p. 1. The classification question is on printed p. 79 of the proceedings.",
+        "path": "README.md",
+        "prior_credit": "Kristiyan Vasilev proved in Theorem 1 that consecutive sets attain the optimum for general cycle powers and posed the general classification of maximizers after that theorem. In this fourth-power range, each interval contributes k−d edges at distance d for each d from 1 to 4, giving 4k−10. The complete classification and attainment for the stated range are formalized in TrureTuring at commit 319003fd4fb142c40fd66dcc33ac1295944461b1 as CycleFourthIsoperimetry.classification and CycleFourthIsoperimetry.attains_bound.",
+        "revision": "b25836e814ab70fbe1b06e2591bb9ab7e8b01a89",
+        "sha256": "a6ba4e1bb756473e49e908799478f3d04d34466c24581ee754e9205bc9b57831"
+      },
+      "state": "preparing",
+      "target_digest": "f733370f1e9fec6a9e4357589c2ec292fca1cd7b26126c77d714bb047f758bed"
+    }
+  }
 }
