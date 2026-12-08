@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 10 forces k = 5 and leaves precisely the antipodal pairs as nonedges. Every n ≥ 11 retains both endpoints k = 5 and k = n−5.",
+      "clause": "interior-sizes",
+      "conclusion": "The target quantifies exactly the stated range, including the endpoint sizes.",
+      "definitions": "Natural numbers express the same domain as the stated integer inequalities. The lower bound on n makes natural subtraction by five exact.",
+      "dependencies": "The frozen target uses Mathlib's cycleGraph, edist, induced SimpleGraph and edgeFinset. The proof uses TrureTuring's CycleFourthIsoperimetry.classification and attains_bound at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Only the fourth power is in scope. The length is at least ten, and both the subset and its complement have at least five vertices.",
+      "nonvacuity": "For each admissible n and k, the residues 0 through k−1 form a k-set. Since its complement has at least five vertices, exactly k−d pairs of its vertices have cycle distance d for each d from one to four, giving 4k−10 edges.",
+      "quantifiers": "All admissible n and k are quantified universally.",
+      "scope_and_credit": "Kristiyan Vasilev posed the general equality-classification question in arXiv:2601.06912v1, §1, p. 2 and on proceedings p. 79. His Theorem 1 and Corollary 3 supply the optimum here. TrureTuring proves all the fourth-power equality cases within the stated size bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 10 forces k = 5 and leaves precisely the antipodal pairs as nonedges. Every n ≥ 11 retains both endpoints k = 5 and k = n−5.",
+      "clause": "graph-power",
+      "conclusion": "Edges join distinct vertices at distance one, two, three or four in the base cycle.",
+      "definitions": "Fin n gives the residues modulo n and cycleGraph uses cyclic adjacency. On these connected cycles edist equals shortest cyclic distance.",
+      "dependencies": "The frozen target uses Mathlib's cycleGraph, edist, induced SimpleGraph and edgeFinset. The proof uses TrureTuring's CycleFourthIsoperimetry.classification and attains_bound at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Only the fourth power is in scope. The length is at least ten, and both the subset and its complement have at least five vertices.",
+      "nonvacuity": "For each admissible n and k, the residues 0 through k−1 form a k-set. Since its complement has at least five vertices, exactly k−d pairs of its vertices have cycle distance d for each d from one to four, giving 4k−10 edges.",
+      "quantifiers": "Adjacency is defined on all pairs of vertices of Fin n.",
+      "scope_and_credit": "Kristiyan Vasilev posed the general equality-classification question in arXiv:2601.06912v1, §1, p. 2 and on proceedings p. 79. His Theorem 1 and Corollary 3 supply the optimum here. TrureTuring proves all the fourth-power equality cases within the stated size bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 10 forces k = 5 and leaves precisely the antipodal pairs as nonedges. Every n ≥ 11 retains both endpoints k = 5 and k = n−5.",
+      "clause": "induced-undirected-edges",
+      "conclusion": "Its cardinality counts each undirected edge with both endpoints in U once.",
+      "definitions": "The induced graph has vertex subtype U, and edgeFinset contains unordered pairs of adjacent vertices.",
+      "dependencies": "The frozen target uses Mathlib's cycleGraph, edist, induced SimpleGraph and edgeFinset. The proof uses TrureTuring's CycleFourthIsoperimetry.classification and attains_bound at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Only the fourth power is in scope. The length is at least ten, and both the subset and its complement have at least five vertices.",
+      "nonvacuity": "For each admissible n and k, the residues 0 through k−1 form a k-set. Since its complement has at least five vertices, exactly k−d pairs of its vertices have cycle distance d for each d from one to four, giving 4k−10 edges.",
+      "quantifiers": "The count is defined for every finite subset of the vertex set.",
+      "scope_and_credit": "Kristiyan Vasilev posed the general equality-classification question in arXiv:2601.06912v1, §1, p. 2 and on proceedings p. 79. His Theorem 1 and Corollary 3 supply the optimum here. TrureTuring proves all the fourth-power equality cases within the stated size bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 10 forces k = 5 and leaves precisely the antipodal pairs as nonedges. Every n ≥ 11 retains both endpoints k = 5 and k = n−5.",
+      "clause": "attainment",
+      "conclusion": "The witness attains the claimed value. Theorem 1 gives an optimal consecutive set and Corollary 3 applies since k + 4 < n.",
+      "definitions": "The target takes the existential witness among Finset (Fin n) with its ordinary cardinality.",
+      "dependencies": "The frozen target uses Mathlib's cycleGraph, edist, induced SimpleGraph and edgeFinset. The proof uses TrureTuring's CycleFourthIsoperimetry.classification and attains_bound at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Only the fourth power is in scope. The length is at least ten, and both the subset and its complement have at least five vertices.",
+      "nonvacuity": "For each admissible n and k, the residues 0 through k−1 form a k-set. Since its complement has at least five vertices, exactly k−d pairs of its vertices have cycle distance d for each d from one to four, giving 4k−10 edges.",
+      "quantifiers": "For every admissible pair there exists a set of exactly k vertices.",
+      "scope_and_credit": "Kristiyan Vasilev posed the general equality-classification question in arXiv:2601.06912v1, §1, p. 2 and on proceedings p. 79. His Theorem 1 and Corollary 3 supply the optimum here. TrureTuring proves all the fourth-power equality cases within the stated size bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 10 forces k = 5 and leaves precisely the antipodal pairs as nonedges. Every n ≥ 11 retains both endpoints k = 5 and k = n−5.",
+      "clause": "universal-upper-bound",
+      "conclusion": "No admissible set exceeds 4k−10, which together with attainment gives the maximum.",
+      "definitions": "Because k ≥ 5, the natural-number expression 4 * k - 10 agrees with the mathematical expression.",
+      "dependencies": "The frozen target uses Mathlib's cycleGraph, edist, induced SimpleGraph and edgeFinset. The proof uses TrureTuring's CycleFourthIsoperimetry.classification and attains_bound at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Only the fourth power is in scope. The length is at least ten, and both the subset and its complement have at least five vertices.",
+      "nonvacuity": "For each admissible n and k, the residues 0 through k−1 form a k-set. Since its complement has at least five vertices, exactly k−d pairs of its vertices have cycle distance d for each d from one to four, giving 4k−10 edges.",
+      "quantifiers": "Every set U of cardinality k satisfies the upper bound.",
+      "scope_and_credit": "Kristiyan Vasilev posed the general equality-classification question in arXiv:2601.06912v1, §1, p. 2 and on proceedings p. 79. His Theorem 1 and Corollary 3 supply the optimum here. TrureTuring proves all the fourth-power equality cases within the stated size bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 10 forces k = 5 and leaves precisely the antipodal pairs as nonedges. Every n ≥ 11 retains both endpoints k = 5 and k = n−5.",
+      "clause": "length-ten-antipodal-transversals",
+      "conclusion": "A five-set attains ten edges exactly when it is a clique, or equivalently chooses one vertex per antipodal pair.",
+      "definitions": "Addition by five in Fin 10 exchanges the two vertices in each of its five antipodal pairs.",
+      "dependencies": "The frozen target uses Mathlib's cycleGraph, edist, induced SimpleGraph and edgeFinset. The proof uses TrureTuring's CycleFourthIsoperimetry.classification and attains_bound at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Only the fourth power is in scope. The length is at least ten, and both the subset and its complement have at least five vertices.",
+      "nonvacuity": "For each admissible n and k, the residues 0 through k−1 form a k-set. Since its complement has at least five vertices, exactly k−d pairs of its vertices have cycle distance d for each d from one to four, giving 4k−10 edges.",
+      "quantifiers": "At length ten the membership biconditional must hold for each vertex x.",
+      "scope_and_credit": "Kristiyan Vasilev posed the general equality-classification question in arXiv:2601.06912v1, §1, p. 2 and on proceedings p. 79. His Theorem 1 and Corollary 3 supply the optimum here. TrureTuring proves all the fourth-power equality cases within the stated size bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 10 forces k = 5 and leaves precisely the antipodal pairs as nonedges. Every n ≥ 11 retains both endpoints k = 5 and k = n−5.",
+      "clause": "longer-cycles-intervals",
+      "conclusion": "Equality holds in both directions for exactly the cyclic intervals at these lengths.",
+      "definitions": "The interval definition asserts existence of a start a and membership of a+i exactly for i.val < U.card, with addition modulo n.",
+      "dependencies": "The frozen target uses Mathlib's cycleGraph, edist, induced SimpleGraph and edgeFinset. The proof uses TrureTuring's CycleFourthIsoperimetry.classification and attains_bound at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Only the fourth power is in scope. The length is at least ten, and both the subset and its complement have at least five vertices.",
+      "nonvacuity": "For each admissible n and k, the residues 0 through k−1 form a k-set. Since its complement has at least five vertices, exactly k−d pairs of its vertices have cycle distance d for each d from one to four, giving 4k−10 edges.",
+      "quantifiers": "At every n ≥ 11, equivalence to the interval condition is required for every k-set.",
+      "scope_and_credit": "Kristiyan Vasilev posed the general equality-classification question in arXiv:2601.06912v1, §1, p. 2 and on proceedings p. 79. His Theorem 1 and Corollary 3 supply the optimum here. TrureTuring proves all the fourth-power equality cases within the stated size bounds.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7daf28d8785e03cb8781cd449a1dc3baa2a52130d6c0388465c27c672239553e",
+  "repository": "lean4human/L4H-20261208-120147-D3EA-VasilevCycleFourthInteriorMaximizers",
+  "reviewer_operation": "site-review-6CjnrxCOxcZ5RhnmWR0F_gRJM1sJcfllSzFY5xbmDBo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original graph is a simple undirected power of a cycle and its objective is the number of induced edges at fixed size. The paper's general classification question is restricted here to power four and the manuscript's interior size bounds. Within this range Theorem 1 supplies an attaining interval, and Corollary 3 on arXiv v1 p. 6 and proceedings p. 84 applies because k + 4 < n. The frozen proposition explicitly requires an attaining k-set, bounds every candidate and states both directions of the two equality cases. The interval and antipodal conditions partition the allowed lengths, with n = 10 forcing k = 5. The pinned TrureTuring declarations cover those same hypotheses and all clauses of the frozen proposition.",
+  "source_digest": "a6ba4e1bb756473e49e908799478f3d04d34466c24581ee754e9205bc9b57831",
+  "target_id": "proposition"
+}
