@@ -24,6 +24,30 @@
           "value": "这道题解决四次幂在内部大小范围的极大集分类，并找出非连续顶点集也能达到最大值的例外圈长。"
         }
       },
+      "review": {
+        "boundary_cases": "n = 10 forces k = 5 and leaves precisely the antipodal pairs as nonedges. Every n ≥ 11 retains both endpoints k = 5 and k = n−5.",
+        "correspondence": {
+          "conclusion": "The bound 4k−10 is attained at every admissible size, and equality holds exactly for the antipodal transversals at length ten and cyclic intervals at all larger lengths.",
+          "correspondence": "The frozen theorem pairs a witness for attainment with a universal upper bound and a bidirectional equality classification. Its interval and antipodal predicates encode the two classes in the manuscript.",
+          "definitions": "Vertices are residues modulo n, adjacency is governed by cyclic distance at most four between distinct vertices, and the edge count is the cardinality of the undirected induced edge set.",
+          "hypotheses": "Only the fourth power is in scope. The length is at least ten, and both the subset and its complement have at least five vertices.",
+          "reviewer": "site-review-6CjnrxCOxcZ5RhnmWR0F_gRJM1sJcfllSzFY5xbmDBo",
+          "scope": "This is the fourth-power specialization in the interior size range of Vasilev’s general question. The original question asks for all powers and sizes.",
+          "source_statement": "The unnumbered paragraph following Theorem 1 asks for all maximizers of the induced-edge count in powers of cycles."
+        },
+        "dependencies": "The frozen target uses Mathlib's cycleGraph, edist, induced SimpleGraph and edgeFinset. The proof uses TrureTuring's CycleFourthIsoperimetry.classification and attains_bound at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Fin n models Z/nZ for n ≥ 10, and Finset (Fin n) covers every subset. The integers n and k in the manuscript are positive under its size hypotheses.",
+        "evidence": {
+          "audit_sha256": "204ad089a050b010ab1addf9eb89c8dfc46637150ffae2d134ac4fdc3efadc75",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7daf28d8785e03cb8781cd449a1dc3baa2a52130d6c0388465c27c672239553e"
+        },
+        "nonvacuity": "For each admissible n and k, the residues 0 through k−1 form a k-set. Since its complement has at least five vertices, exactly k−d pairs of its vertices have cycle distance d for each d from one to four, giving 4k−10 edges.",
+        "preparer": "site-publication-b25836e814ab70fbe1b06e2591bb9ab7e8b01a89",
+        "reviewer": "site-review-6CjnrxCOxcZ5RhnmWR0F_gRJM1sJcfllSzFY5xbmDBo",
+        "source_sha256": "a6ba4e1bb756473e49e908799478f3d04d34466c24581ee754e9205bc9b57831",
+        "target_digest": "f733370f1e9fec6a9e4357589c2ec292fca1cd7b26126c77d714bb047f758bed"
+      },
       "source": {
         "authors": [
           "Kristiyan Vasilev"
@@ -34,7 +58,7 @@
         "revision": "b25836e814ab70fbe1b06e2591bb9ab7e8b01a89",
         "sha256": "a6ba4e1bb756473e49e908799478f3d04d34466c24581ee754e9205bc9b57831"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f733370f1e9fec6a9e4357589c2ec292fca1cd7b26126c77d714bb047f758bed"
     }
   }
