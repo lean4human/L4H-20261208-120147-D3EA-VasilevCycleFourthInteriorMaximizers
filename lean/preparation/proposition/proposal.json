@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 10$ and $5\\le k\\le n-5$ be integers.",
+      "id": "interior-sizes",
+      "lean_fragment": "∀ (n : ℕ) (hn : 10 ≤ n) (k : ℕ), 5 ≤ k → k ≤ n - 5 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $\\mathbb{Z}/n\\mathbb{Z}$, join distinct vertices whose distance in the cycle $C_n$ is at most four",
+      "id": "graph-power",
+      "lean_fragment": "Adj x y := x ≠ y ∧ (SimpleGraph.cycleGraph n).edist x y ≤ 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $e(U)$ for the number of undirected edges with both endpoints in $U$.",
+      "id": "induced-undirected-edges",
+      "lean_fragment": "((vasilevCycleFourth n).induce (U : Set (Fin n))).edgeFinset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the maximum of $e(U)$ over $k$-element sets $U$ is $4k-10$",
+      "id": "attainment",
+      "lean_fragment": "∃ U : Finset (Fin n), U.card = k ∧ vasilevCycleFourthEdgeCount U = 4 * k - 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the maximum of $e(U)$ over $k$-element sets $U$ is $4k-10$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "∀ U : Finset (Fin n), U.card = k →\n        vasilevCycleFourthEdgeCount U ≤ 4 * k - 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n=10$, necessarily $k=5$. The maximizers are precisely the sets containing exactly one vertex from every antipodal pair $\\{x,x+5\\}$.",
+      "id": "length-ten-antipodal-transversals",
+      "lean_fragment": "(n = 10 ∧ ∀ x : Fin n, x ∈ U ↔ x + 5 ∉ U)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 11$, the maximizers are precisely the cyclic intervals $\\{a,a+1,\\ldots,a+k-1\\}$, with addition modulo $n$.",
+      "id": "longer-cycles-intervals",
+      "lean_fragment": "(11 ≤ n ∧ vasilevCycleFourthIsInterval U)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b25836e814ab70fbe1b06e2591bb9ab7e8b01a89",
+  "reading": {
+    "en": {
+      "contribution": "For the fourth power, with at least five vertices on either side of the cut, the optimum is 4k−10. All maximizers are cyclic intervals for n ≥ 11. At n = 10 they are the antipodal transversals.",
+      "credit": "Kristiyan Vasilev posed the general equality-classification question in arXiv:2601.06912v1, §1, p. 2 and on proceedings p. 79. His Theorem 1 and Corollary 3 supply the optimum here. TrureTuring proves all the fourth-power equality cases within the stated size bounds.",
+      "motivation": "The edge-isoperimetric inequality identifies the largest induced-edge count. Classifying all attaining sets determines when the geometry of a minimizer of the corresponding edge boundary is forced.",
+      "statement": "Let $n\\ge 10$ and $5\\le k\\le n-5$ be integers. On $\\mathbb{Z}/n\\mathbb{Z}$, join distinct vertices whose distance in the cycle $C_n$ is at most four, and write $e(U)$ for the number of undirected edges with both endpoints in $U$.\n\nShow that the maximum of $e(U)$ over $k$-element sets $U$ is $4k-10$, with the following complete classification of the sets attaining it.\n\n- For $n=10$, necessarily $k=5$. The maximizers are precisely the sets containing exactly one vertex from every antipodal pair $\\{x,x+5\\}$.\n- For $n\\ge 11$, the maximizers are precisely the cyclic intervals $\\{a,a+1,\\ldots,a+k-1\\}$, with addition modulo $n$.",
+      "title": "Vasilev’s maximizer classification for the fourth power of a cycle in the interior size range"
+    },
+    "zh": {
+      "contribution": "在循环图四次幂中，当集合及补集各至少有五个顶点时，最大诱导边数为 4k−10。圈长至少为十一时，取等集合恰为循环区间。圈长为十时，从每个对径点对各取一个顶点恰好给出全部取等集合。",
+      "credit": "Kristiyan Vasilev 在 arXiv:2601.06912v1 第 1 节第 2 页及会议论文集印刷页第 79 页提出一般分类问题。他的定理 1 和推论 3 给出本题范围内的最优值。TrureTuring 在固定提交中形式化给出了该四次幂范围内的完整等号分类。",
+      "motivation": "边等周不等式给出最大诱导边数。确定所有取等集合，也就刻画了固定顶点数下边界最小的集合。",
+      "statement": "设整数 $n\\ge 10$ 且 $5\\le k\\le n-5$。以 $\\mathbb{Z}/n\\mathbb{Z}$ 为顶点集，将循环图 $C_n$ 中距离至多为四的不同顶点相连。记 $e(U)$ 为两个端点均在 $U$ 中的无向边数。\n\n证明 $e(U)$ 在所有 $k$ 元集合 $U$ 上的最大值为 $4k-10$，并证明取到最大值的集合恰为下列两类。\n\n- 若 $n=10$，则 $k=5$。极大集恰为从每个对径点对 $\\{x,x+5\\}$ 中选取一个顶点的集合。\n- 若 $n\\ge 11$，极大集恰为循环区间 $\\{a,a+1,\\ldots,a+k-1\\}$，加法按模 $n$ 计算。",
+      "title": "Vasilev 的极大集分类问题（循环图四次幂的内部大小范围）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-120147-D3EA-VasilevCycleFourthInteriorMaximizers",
+  "review_scope": {
+    "boundary_cases": "n = 10 forces k = 5 and leaves precisely the antipodal pairs as nonedges. Every n ≥ 11 retains both endpoints k = 5 and k = n−5.",
+    "correspondence": {
+      "conclusion": "The bound 4k−10 is attained at every admissible size, and equality holds exactly for the antipodal transversals at length ten and cyclic intervals at all larger lengths.",
+      "correspondence": "The frozen theorem pairs a witness for attainment with a universal upper bound and a bidirectional equality classification. Its interval and antipodal predicates encode the two classes in the manuscript.",
+      "definitions": "Vertices are residues modulo n, adjacency is governed by cyclic distance at most four between distinct vertices, and the edge count is the cardinality of the undirected induced edge set.",
+      "hypotheses": "Only the fourth power is in scope. The length is at least ten, and both the subset and its complement have at least five vertices.",
+      "reviewer": "site-review-6CjnrxCOxcZ5RhnmWR0F_gRJM1sJcfllSzFY5xbmDBo",
+      "scope": "This is the fourth-power specialization in the interior size range of Vasilev’s general question. The original question asks for all powers and sizes.",
+      "source_statement": "The unnumbered paragraph following Theorem 1 asks for all maximizers of the induced-edge count in powers of cycles."
+    },
+    "dependencies": "The frozen target uses Mathlib's cycleGraph, edist, induced SimpleGraph and edgeFinset. The proof uses TrureTuring's CycleFourthIsoperimetry.classification and attains_bound at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Fin n models Z/nZ for n ≥ 10, and Finset (Fin n) covers every subset. The integers n and k in the manuscript are positive under its size hypotheses.",
+    "nonvacuity": "For each admissible n and k, the residues 0 through k−1 form a k-set. Since its complement has at least five vertices, exactly k−d pairs of its vertices have cycle distance d for each d from one to four, giving 4k−10 edges.",
+    "preparer": "site-publication-b25836e814ab70fbe1b06e2591bb9ab7e8b01a89",
+    "reviewer": "site-review-6CjnrxCOxcZ5RhnmWR0F_gRJM1sJcfllSzFY5xbmDBo",
+    "source_sha256": "a6ba4e1bb756473e49e908799478f3d04d34466c24581ee754e9205bc9b57831",
+    "target_digest": "f733370f1e9fec6a9e4357589c2ec292fca1cd7b26126c77d714bb047f758bed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kristiyan Vasilev"
+    ],
+    "locator": "arXiv v1, §1, p. 2, the unnumbered maximizer-classification question after Theorem 1. Theorem 1 is on p. 1. The classification question is on printed p. 79 of the proceedings.",
+    "path": "README.md",
+    "prior_credit": "Kristiyan Vasilev proved in Theorem 1 that consecutive sets attain the optimum for general cycle powers and posed the general classification of maximizers after that theorem. In this fourth-power range, each interval contributes k−d edges at distance d for each d from 1 to 4, giving 4k−10. The complete classification and attainment for the stated range are formalized in TrureTuring at commit 319003fd4fb142c40fd66dcc33ac1295944461b1 as CycleFourthIsoperimetry.classification and CycleFourthIsoperimetry.attains_bound.",
+    "revision": "b25836e814ab70fbe1b06e2591bb9ab7e8b01a89",
+    "sha256": "a6ba4e1bb756473e49e908799478f3d04d34466c24581ee754e9205bc9b57831"
+  },
+  "source_digest": "a6ba4e1bb756473e49e908799478f3d04d34466c24581ee754e9205bc9b57831",
+  "sources": {
+    "README.md": {
+      "sha256": "a6ba4e1bb756473e49e908799478f3d04d34466c24581ee754e9205bc9b57831"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Fin.Basic\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Combinatorics.SimpleGraph.Metric\n\n/-- The fourth power of the cycle, defined by shortest-walk distance. -/\ndef vasilevCycleFourth (n : ℕ) : SimpleGraph (Fin n) where\n  Adj x y := x ≠ y ∧ (SimpleGraph.cycleGraph n).edist x y ≤ 4\n  symm.symm x y h := ⟨h.1.symm, by simpa only [SimpleGraph.edist_comm] using h.2⟩\n  loopless.irrefl x h := h.1 rfl\n\n/-- The number of undirected edges in the subgraph induced by (U). -/\nnoncomputable def vasilevCycleFourthEdgeCount {n : ℕ} (U : Finset (Fin n)) : ℕ := by\n  classical\n  exact ((vasilevCycleFourth n).induce (U : Set (Fin n))).edgeFinset.card\n\n/-- A cyclic translate of the first (U.card) vertices. -/\ndef vasilevCycleFourthIsInterval {n : ℕ} [NeZero n] (U : Finset (Fin n)) : Prop :=\n  ∃ a : Fin n, ∀ i : Fin n, a + i ∈ U ↔ i.val < U.card\n\n/-- The maximum and all equality cases in the interior size range for the fourth power. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 10 ≤ n) (k : ℕ), 5 ≤ k → k ≤ n - 5 →\n    letI : NeZero n := ⟨Nat.ne_of_gt (lt_of_lt_of_le (by decide : 0 < 10) hn)⟩\n    (∃ U : Finset (Fin n), U.card = k ∧ vasilevCycleFourthEdgeCount U = 4 * k - 10) ∧\n      ∀ U : Finset (Fin n), U.card = k →\n        vasilevCycleFourthEdgeCount U ≤ 4 * k - 10 ∧\n          (vasilevCycleFourthEdgeCount U = 4 * k - 10 ↔\n            (11 ≤ n ∧ vasilevCycleFourthIsInterval U) ∨\n              (n = 10 ∧ ∀ x : Fin n, x ∈ U ↔ x + 5 ∉ U))\n",
+    "state": "preparing",
+    "target_digest": "f733370f1e9fec6a9e4357589c2ec292fca1cd7b26126c77d714bb047f758bed"
+  },
+  "target_id": "proposition"
+}
